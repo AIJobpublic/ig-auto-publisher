@@ -30,6 +30,12 @@ Confirm all three before installing — without them, the skill has nothing to w
 - 🔐 **Comment replies always require human approval**: the AI can only prepare a draft; a human must approve before anything public is sent
 - 🖱️ **The AI actively drives setup screens**: Meta App registration, account conversion — the AI uses browser tools to actually click through these with you, not just paste text instructions
 
+## Doesn't fail silently after launch (learned from running social publishing in production)
+
+- **"Posted" means actually live**: Instagram publishing has several steps (create container, then publish); each step's ID is recorded. A container that was never published doesn't count as posted, and a campaign where only some posts went out is recorded as partial, with exactly which ones are missing.
+- **Expired token → automatic pause**: when the token has expired or is about to, queued posts pause with one notice per account per day. After you re-authorize, the queue resumes and overdue posts go out **one every 3 hours**, staying within Instagram's 24-hour publishing limit.
+- **Stuck jobs are judged by actual progress**: an interrupted publish is resolved by checking the container status and the account's recent media; if it's already live, the record is fixed — no second container, no duplicate post.
+
 ## Install
 
 ```bash

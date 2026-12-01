@@ -106,6 +106,37 @@ After deployment, verify without creating public content:
 Report that live publishing remains unverified unless the user authorized
 an actual public test post.
 
+## Operate without silent damage
+
+Lessons from running social publishing services in production. Build them
+in from the start — each one exists because the opposite happened.
+
+1. **"Posted" means the post is actually live.** Instagram publishing is
+   multi-step (child containers for a carousel, the parent container, then
+   `media_publish`). Record each step's ID as it completes. If containers
+   exist but `media_publish` never succeeded, the state is **not published**;
+   if a multi-post campaign got 2 of 3 out, it is **partial**. Report exactly
+   what is live and what is missing instead of rolling everything up into
+   `posted` or `failed`.
+2. **Expired token → pause automatically, then backfill slowly.** Refresh
+   long-lived tokens well before expiry. If refresh fails, or the token is
+   expired or within a day of expiring, move queued posts to a paused state,
+   remember each post's previous state, and notify once per account per day
+   — not on every cron run. After the user re-authorizes, restore the queue
+   in original order; posts whose time already passed get new slots, **one
+   every 3 hours** starting about 30 minutes out, and still within the 24-hour
+   publishing limit. Never fire the whole backlog at once.
+3. **Reconcile stuck jobs by real progress, not by the status flag.** A job
+   stuck mid-publish (the process died) must be resolved by evidence: the
+   recorded container ID, the container's `status_code`, or the account's
+   recent media list. If the media is already live, mark it posted and
+   notify; do not create a new container and publish again — that is a
+   duplicate post. Do not match on caption prefixes; captions get edited.
+   Leave jobs still inside their automatic retry window alone so the
+   reconciler doesn't fight the retrier.
+4. **Put these judgments in small pure functions with tests.** They only run
+   during incidents, so normal use never exercises them.
+
 ## Boundaries
 
 - Only the official Instagram Graph API. No browser automation, no
