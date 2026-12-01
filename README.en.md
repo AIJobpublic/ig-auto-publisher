@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Claude Code Skill](https://img.shields.io/badge/Claude%20Code-Skill-8A2BE2)](https://claude.com/claude-code)
-[![GitHub stars](https://img.shields.io/github/stars/aijob888/ig-auto-publisher?style=social)](https://github.com/aijob888/ig-auto-publisher/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/AIJobpublic/ig-auto-publisher?style=social)](https://github.com/AIJobpublic/ig-auto-publisher/stargazers)
 
 > [繁體中文版 README](README.md)
 
@@ -33,7 +33,7 @@ Confirm all three before installing — without them, the skill has nothing to w
 ## Install
 
 ```bash
-git clone https://github.com/aijob888/ig-auto-publisher.git
+git clone https://github.com/AIJobpublic/ig-auto-publisher.git
 ln -s "$PWD/ig-auto-publisher" ~/.claude/skills/ig-auto-publisher
 ```
 
